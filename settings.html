@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusAssit — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="settings-container">
+    <!-- Header -->
+    <div class="settings-header">
+      <div class="header-brand">
+        <div class="brand-icon">A</div>
+        <h1>FocusAssit <span class="header-sub">— Settings</span></h1>
+      </div>
+    </div>
+
+    <div class="settings-content">
+      <!-- Left Sidebar -->
+      <aside class="settings-sidebar">
+        <nav class="sidebar-nav">
+          <button class="sidebar-item active" data-panel="visual">Visual</button>
+          <button class="sidebar-item" data-panel="cognitive">Cognitive</button>
+          <button class="sidebar-item" data-panel="motor">Motor</button>
+          <button class="sidebar-item" data-panel="auditory">Auditory</button>
+          <button class="sidebar-item" data-panel="profiles">Profiles</button>
+        </nav>
+      </aside>
+
+      <!-- Main Panel -->
+      <main class="settings-panel">
+        <!-- Visual Settings -->
+        <div class="panel-content active" id="visual-panel">
+          <h2>Visual settings</h2>
+          <hr>
+
+          <div class="settings-card">
+            <h3>Contrast</h3>
+            <div class="option-selector">
+              <button class="option-btn active" data-option="high-contrast-on">High Contrast ON</button>
+              <button class="option-btn" data-option="high-contrast-off">High Contrast OFF</button>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3>Typography</h3>
+            <div class="form-group">
+              <label>Font Family</label>
+              <select id="fontFamily" class="select-input">
+                <option value="system">System Default</option>
+                <option value="opendyslexic">OpenDyslexic</option>
+                <option value="inter">Inter</option>
+                <option value="atkinson">Atkinson Hyperlegible</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Font Size</label>
+              <div class="font-size-control">
+                <button class="btn-icon" id="fontSizeDecrement">−</button>
+                <span class="font-size-display" id="fontSizeDisplay">18px</span>
+                <button class="btn-icon" id="fontSizeIncrement">+</button>
+              </div>
+              <input type="number" id="fontSizeInput" min="12" max="28" value="18" class="font-size-input">
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3>Live preview</h3>
+            <div class="live-preview" id="livePreview">
+              The quick brown fox jumps over the lazy dog. Accessibility matters for everyone.
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3>Color Filter</h3>
+            <select id="colorFilterSettings" class="select-input">
+              <option value="none">None</option>
+              <option value="deuteranopia">Deuteranopia</option>
+              <option value="protanopia">Protanopia</option>
+              <option value="tritanopia">Tritanopia</option>
+              <option value="grayscale">Grayscale</option>
+            </select>
+          </div>
+
+          <div class="settings-card">
+            <h3>Background Tint</h3>
+            <div class="color-swatches">
+              <button class="swatch" data-color="white" style="background-color: #FFFFFF; border: 2px solid #E0E4EC;"></button>
+              <button class="swatch" data-color="cream" style="background-color: #FFFBF0;"></button>
+              <button class="swatch" data-color="light-blue" style="background-color: #E6F2FF;"></button>
+              <button class="swatch" data-color="light-gray" style="background-color: #F5F5F5;"></button>
+              <button class="swatch" data-color="light-green" style="background-color: #F0FFF4;"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cognitive Settings -->
+        <div class="panel-content" id="cognitive-panel">
+          <h2>Cognitive settings</h2>
+          <hr>
+
+          <div class="settings-card">
+            <h3>Distraction-Free Mode</h3>
+            <label class="toggle-switch">
+              <input type="checkbox" id="distractionFreeSettings">
+              <span class="toggle-slider"></span>
+            </label>
+            <p class="help-text">Hides ads, banners, sidebars, and other distracting elements</p>
+          </div>
+
+          <div class="settings-card">
+            <h3>Focus Highlight</h3>
+            <label class="toggle-switch">
+              <input type="checkbox" id="focusHighlightSettings">
+              <span class="toggle-slider"></span>
+            </label>
+            <p class="help-text">Highlights the paragraph near your cursor with a blue border</p>
+          </div>
+
+          <div class="settings-card">
+            <h3>AI Page Summary</h3>
+            <p class="help-text">Requires an OpenAI API key (uses gpt-4o-mini)</p>
+            <div class="form-group">
+              <label>OpenAI API Key</label>
+              <input type="password" id="openaiApiKey" class="text-input" placeholder="sk-...">
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3>Pop-up Blocker</h3>
+            <label class="toggle-switch">
+              <input type="checkbox" id="popupBlockerSettings">
+              <span class="toggle-slider"></span>
+            </label>
+            <p class="help-text">Removes fixed and sticky overlays that match common modal patterns</p>
+          </div>
+        </div>
+
+        <!-- Motor Settings -->
+        <div class="panel-content" id="motor-panel">
+          <h2>Motor settings</h2>
+          <hr>
+
+          <div class="settings-card">
+            <h3>Keyboard Navigation Assist</h3>
+            <label class="toggle-switch">
+              <input type="checkbox" id="keyboardNavSettings">
+              <span class="toggle-slider"></span>
+            </label>
+            <p class="help-text">Adds visible blue focus rings to all focusable elements</p>
+          </div>
+
+          <div class="settings-card">
+            <h3>Larger Click Targets</h3>
+            <label class="toggle-switch">
+              <input type="checkbox" id="largerTargetsSettings">
+              <span class="toggle-slider"></span>
+            </label>
+            <p class="help-text">Increases minimum size of buttons and links to 44×44 pixels</p>
+          </div>
+
+          <div class="settings-card">
+            <h3>Sticky Controls</h3>
+            <label class="toggle-switch">
+              <input type="checkbox" id="stickyControlsSettings">
+              <span class="toggle-slider"></span>
+            </label>
+            <p class="help-text">Pins the FocusAssit toolbar to the bottom-right corner</p>
+          </div>
+        </div>
+
+        <!-- Auditory Settings -->
+        <div class="panel-content" id="auditory-panel">
+          <h2>Auditory settings</h2>
+          <hr>
+
+          <div class="settings-card">
+            <h3>Text-to-Speech</h3>
+            <label class="toggle-switch">
+              <input type="checkbox" id="textToSpeechSettings">
+              <span class="toggle-slider"></span>
+            </label>
+            <p class="help-text">Click any paragraph to hear it read aloud</p>
+            <div class="form-group">
+              <label>Speech Speed</label>
+              <input type="range" id="ttsSpeedSettings" min="0.5" max="2" step="0.1" value="1" class="slider">
+              <span class="value-display" id="ttsSpeedDisplay">1x</span>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3>Visual Alerts</h3>
+            <label class="toggle-switch">
+              <input type="checkbox" id="visualAlertsSettings">
+              <span class="toggle-slider"></span>
+            </label>
+            <p class="help-text">Adds a flashing yellow border when audio plays</p>
+          </div>
+
+          <div class="settings-card">
+            <h3>Caption Support</h3>
+            <label class="toggle-switch">
+              <input type="checkbox" id="captionSupportSettings">
+              <span class="toggle-slider"></span>
+            </label>
+            <p class="help-text">Displays captions for videos with subtitle tracks</p>
+          </div>
+        </div>
+
+        <!-- Profiles Settings -->
+        <div class="panel-content" id="profiles-panel">
+          <h2>Profiles</h2>
+          <hr>
+
+          <div class="settings-card">
+            <h3>Save current settings as a profile</h3>
+            <div class="form-group">
+              <input type="text" id="profileName" class="text-input" placeholder="Profile name (e.g., 'Reading Mode')">
+              <button class="btn-primary" id="saveProfileBtn">Save Profile</button>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3>Saved Profiles</h3>
+            <div id="profilesList" class="profiles-list">
+              <p class="help-text">No profiles saved yet</p>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3>Apply Settings</h3>
+            <label class="toggle-switch">
+              <input type="checkbox" id="applyGlobally" checked>
+              <span class="toggle-slider"></span>
+            </label>
+            <p class="help-text" id="applyGloballyText">Apply globally across all websites</p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <div class="settings-footer">
+      <button class="btn-secondary" id="resetSettingsBtn">Reset</button>
+      <button class="btn-primary" id="saveSettingsBtn">Save settings</button>
+    </div>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

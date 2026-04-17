@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusAssit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="header-brand">
+        <div class="brand-icon">A</div>
+        <span class="brand-name">FocusAssit</span>
+      </div>
+      <div class="header-toggle">
+        <span class="status-label" id="statusLabel">ON</span>
+        <label class="toggle master-toggle">
+          <input type="checkbox" id="masterToggle" checked>
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Quick Profiles -->
+    <div class="profiles-bar">
+      <button class="profile-pill" id="dyslexiaBtn">Dyslexia</button>
+      <button class="profile-pill" id="focusBtn">Focus</button>
+      <button class="profile-pill" id="lowVisionBtn">Low Vision</button>
+    </div>
+
+    <!-- Tab Bar -->
+    <div class="tab-bar" role="tablist">
+      <button class="tab active" data-tab="visual" role="tab">
+        <span class="tab-icon">👁️</span>
+        <span class="tab-label">Visual</span>
+      </button>
+      <button class="tab" data-tab="cognitive" role="tab">
+        <span class="tab-icon">🧠</span>
+        <span class="tab-label">Cognitive</span>
+      </button>
+      <button class="tab" data-tab="motor" role="tab">
+        <span class="tab-icon">✋</span>
+        <span class="tab-label">Motor</span>
+      </button>
+      <button class="tab" data-tab="auditory" role="tab">
+        <span class="tab-icon">🔊</span>
+        <span class="tab-label">Auditory</span>
+      </button>
+    </div>
+
+    <!-- Scrollable Tab Content -->
+    <div class="tab-content">
+
+      <!-- Visual Tab -->
+      <div class="tab-pane active" id="visual-tab">
+        <div class="group">
+          <div class="row">
+            <span class="row-label">High Contrast</span>
+            <label class="toggle">
+              <input type="checkbox" id="highContrast">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+          <div class="sep"></div>
+          <div class="row">
+            <span class="row-label">Dyslexia Font</span>
+            <label class="toggle">
+              <input type="checkbox" id="dyslexiaFont">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="row slider-row">
+            <div class="slider-top">
+              <span class="row-label">Font Size</span>
+              <span class="val-badge" id="fontSizeValue">16px</span>
+            </div>
+            <input type="range" id="fontSize" min="12" max="28" value="16" class="slider">
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="row">
+            <span class="row-label">Color Filter</span>
+            <select id="colorFilter" class="inline-select">
+              <option value="none">None</option>
+              <option value="deuteranopia">Deuteranopia</option>
+              <option value="protanopia">Protanopia</option>
+              <option value="tritanopia">Tritanopia</option>
+              <option value="grayscale">Grayscale</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cognitive Tab -->
+      <div class="tab-pane" id="cognitive-tab">
+        <div class="group">
+          <div class="row">
+            <span class="row-label">Distraction-Free</span>
+            <label class="toggle">
+              <input type="checkbox" id="distractionFree">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+          <div class="sep"></div>
+          <div class="row">
+            <span class="row-label">Focus Highlight</span>
+            <label class="toggle">
+              <input type="checkbox" id="focusHighlight">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+          <div class="sep"></div>
+          <div class="row">
+            <span class="row-label">Pop-up Blocker</span>
+            <label class="toggle">
+              <input type="checkbox" id="popupBlocker">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="group summary-group">
+          <button class="action-btn" id="summariseBtn">
+            <span class="ai-spark">✦</span> Summarise This Page
+          </button>
+          <div id="summaryContainer" style="display:none;">
+            <div class="sep"></div>
+            <div class="summary-body">
+              <div class="summary-spinner" id="summarySpinner" style="display:none;">
+                <div class="spinner"></div>
+                <span>Generating…</span>
+              </div>
+              <div id="summaryText" class="summary-text"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Motor Tab -->
+      <div class="tab-pane" id="motor-tab">
+        <div class="group">
+          <div class="row">
+            <span class="row-label">Keyboard Navigation</span>
+            <label class="toggle">
+              <input type="checkbox" id="keyboardNav">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+          <div class="sep"></div>
+          <div class="row">
+            <span class="row-label">Larger Click Targets</span>
+            <label class="toggle">
+              <input type="checkbox" id="largerTargets">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+          <div class="sep"></div>
+          <div class="row">
+            <span class="row-label">Sticky Controls</span>
+            <label class="toggle">
+              <input type="checkbox" id="stickyControls">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auditory Tab -->
+      <div class="tab-pane" id="auditory-tab">
+        <div class="group">
+          <div class="row">
+            <span class="row-label">Text-to-Speech</span>
+            <label class="toggle">
+              <input type="checkbox" id="textToSpeech">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+          <div class="sep"></div>
+          <div class="row slider-row">
+            <div class="slider-top">
+              <span class="row-label">Speech Speed</span>
+              <span class="val-badge" id="ttsSpeedValue">1.0x</span>
+            </div>
+            <input type="range" id="ttsSpeed" min="0.5" max="2" step="0.1" value="1" class="slider">
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="row">
+            <span class="row-label">Visual Alerts</span>
+            <label class="toggle">
+              <input type="checkbox" id="visualAlerts">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+          <div class="sep"></div>
+          <div class="row">
+            <span class="row-label">Caption Support</span>
+            <label class="toggle">
+              <input type="checkbox" id="captionSupport">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <a href="#" id="settingsLink" class="footer-link">⚙ Settings</a>
+      <button id="resetBtn" class="footer-reset">↺ Reset</button>
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
